@@ -7,6 +7,7 @@ from PIL import Image
 import tensorflow as tf
 from typing import Tuple, Optional
 import logging
+import io
 
 logger = logging.getLogger(__name__)
 
