@@ -173,24 +173,24 @@ def create_mock_xray_image(save_path: str, kl_grade: int = 0):
     
     # Simulate different severity levels
     if kl_grade == 0:  # Normal
-        image[mask] = np.random.randint(180, 220, np.sum(mask))
+        image[mask] = np.random.randint(180, 220, (np.sum(mask), 3))
     elif kl_grade == 1:  # Doubtful
-        image[mask] = np.random.randint(160, 200, np.sum(mask))
+        image[mask] = np.random.randint(160, 200, (np.sum(mask), 3))
     elif kl_grade == 2:  # Minimal
-        image[mask] = np.random.randint(140, 180, np.sum(mask))
+        image[mask] = np.random.randint(140, 180, (np.sum(mask), 3))
         # Add some noise for joint space narrowing
         noise_mask = (x - center_x)**2 + (y - center_y)**2 <= 20**2
-        image[noise_mask] = np.random.randint(100, 140, np.sum(noise_mask))
+        image[noise_mask] = np.random.randint(100, 140, (np.sum(noise_mask), 3))
     elif kl_grade == 3:  # Moderate
-        image[mask] = np.random.randint(120, 160, np.sum(mask))
+        image[mask] = np.random.randint(120, 160, (np.sum(mask), 3))
         # More severe changes
         severe_mask = (x - center_x)**2 + (y - center_y)**2 <= 25**2
-        image[severe_mask] = np.random.randint(80, 120, np.sum(severe_mask))
+        image[severe_mask] = np.random.randint(80, 120, (np.sum(severe_mask), 3))
     elif kl_grade == 4:  # Severe
-        image[mask] = np.random.randint(100, 140, np.sum(mask))
+        image[mask] = np.random.randint(100, 140, (np.sum(mask), 3))
         # Very severe changes
         severe_mask = (x - center_x)**2 + (y - center_y)**2 <= 30**2
-        image[severe_mask] = np.random.randint(60, 100, np.sum(severe_mask))
+        image[severe_mask] = np.random.randint(60, 100, (np.sum(severe_mask), 3))
     
     # Convert to PIL Image and save
     pil_image = Image.fromarray(image.astype(np.uint8))
